@@ -1,0 +1,101 @@
+FROZEN NOTE, study 2479, "When does AI pay off? AI-adoption intensity, complementary investments, and R&D strategy"
+(Y. S. Lee, T. Kim, S. Choi and W. Kim, Technovation 118 (2022) 102590, published journal version, with its online appendix A).
+Written Tue Dec 29 10:35:44 PST 2026 (clock from `date`), before any code was written or run.
+
+WHAT THIS BUILD IS
+Code alone, written from the paper (route 3 of the round note of 28 December). The two inputs are private: the authors' 2019
+survey of high-tech ventures (run by Hankook Research for the authors) and the firms' revenue from SMINFO, the Small Business
+Status Information System of the Korean Ministry of SMEs and Startups (site with a sign-in; firm records not posted). No package
+of the authors exists (search of 29 December: GitHub repositories and code, DataCite; nothing new since the score of 25 December).
+The code runs here only on made-up files that look like the records as the paper describes them. Made-up data never give a
+number of the paper, and no number below is compared with a number computed here. Level sought: 4, marks "our code, never run
+on the authors' data".
+
+WHAT I HAD SEEN OF THE RESULT
+The printed tables only (Tables 1 to 5 of the paper, Tables A2 and A3 of the appendix). No data, no output of any code.
+
+MAIN NUMBER AND ITS PLACE
+Table 5, column (1) "Any AI", dependent variable average annual revenue growth, N = 160, R-squared 0.658:
+  Adopt 25%-50%: 0.675 (robust s.e. 0.153); Adopt 50% or more: 0.839 (0.193).
+  Same column, side numbers: Testing 0.035 (0.148); Adopt 0%-5% -0.018 (0.185); Adopt 5%-25% -0.049 (0.149).
+Runner-ups computed by the same code (for whoever runs it on the real files): Table 5 columns (2) NLP, (3) CV, (4) ML;
+Table 4 columns (1) to (4) (one dummy for any adoption): 0.288 (0.120), 0.458 (0.109), 0.354 (0.113), 0.324 (0.113).
+Sample counts printed in section 3.1: 300 answers; 211 firms created in 2015 or before; 37 dropped for missing answers
+(leaves 174); 14 dropped with no revenue in SMINFO (leaves 160).
+Match rule (for a future run on the real files; not used here), in full: within 4 percent in levels and the same direction;
+AND, when the number has one or two digits or the band would also pass a wrong variant or "no effect", it must round to the
+printed digits. Both conditions hold together. A coefficient is reported with its standard error beside it.
+The main number is the pair 0.675 and 0.839; both must match.
+
+INPUTS (both private; layouts below are ours, the column names are read from code/columns.tsv so a holder can map them)
+1. Survey export, one row per responding firm (300 rows). Fields used: firm identifier, business registration number, firm
+   name, establishment year, province, industry (12 groups), three AI items (NLP, CV, ML) each on six categories
+   (1 no adoption, 2 testing, 3 = 0-5%, 4 = 5-25%, 5 = 25-50%, 6 = 50% or more), database, cloud computing and ERP on the
+   same six categories, R&D strategy (1 to 7, not used for Table 5), business model (category), business stage (category),
+   valuation (six bands), firm type (independent, spinoff, lab-based, joint venture), CEO gender, CEO age, CEO prior startup
+   experience, employees at establishment and in 2014 and 2015 (retrospective), and for each funding source the year and
+   amount received.
+2. SMINFO revenue, one row per firm and fiscal year, 2015 to 2019, keyed by business registration number. Firms that closed
+   lack the later years.
+
+STEPS AS THE PAPER STATES THEM (not switches)
+- AI intensity = maximum of the three AI items (section 3.2.1). Five dummies: categories 2 (testing), 3, 4, 5, 6; base
+  category 1 (no adoption) (equation 2). Columns (2) to (4) of Table 5 use one item alone.
+- Any AI (Table 4) = intensity in categories 3 to 6; testing is not adoption (section 3.2.1).
+- Database and cloud dummies = categories 3 to 6 (section 3.2.2). ERP dummy = adoption above 5%, categories 4 to 6 (section 3.2.4).
+- Growth = (log Y2019 - log Yt) / (2019 - t), t = establishment year for firms established after 2015, else 2015 (section 3.2.3).
+- Sample: established in 2015 or before; drop missing answers; merge revenue; drop firms with no revenue (section 3.1).
+- OLS with a constant; base controls: business stage dummies, valuation dummies, business model dummies, firm age, CEO gender,
+  CEO age, CEO prior experience, firm type dummies, database, cloud computing, ERP; initial-year controls: firm size dummies and
+  the amount of funding; 12 industry and 3 region fixed effects; robust standard errors (notes to Tables 4 and 5).
+
+CHOICES THE PAPER LEAVES OPEN (switch = default; alternatives; why). All in code/settings.tsv, with their place in the paper.
+- cutoff_year = 2015; 2014, 2016. Section 3.1; Tables A2 (2014, N 118) and A3 (2016, N 201) of the appendix.
+- initial_base_year = 2014; 2015. Section 3.2.4 says initial controls are measured "in the year the firm was established, or
+  2014 if earlier"; equation 2 writes them as W(i,2015), "firm characteristics in 2015". The two places differ; the variable
+  definition of section 3.2.4 is taken first because it defines the variables. Not stated as an error of the authors.
+- size_groups = table3; text. Table 3 names the size dummies: 10 or less (base), 11-20, 21-30, 31-40, 41 or more. Section
+  3.2.4 lists 5-10, 11-15, 15-20, 21-30, above 30 (read as 5-10, 11-15, 16-20, 21-30, 31 or more; fewer than 5 joined to 5-10,
+  our assumption). Table 3 first: it names the dummies estimated, and Table 1 gives five size values (1 to 5). Not stated as an
+  error of the authors.
+- funding_window = through_base_year; base_year_only. Sum of all sources' amounts received up to and including the base year
+  (establishment year, or initial_base_year if earlier). Section 3.2.4 ("at the time of the firm's establishment"; respondents gave
+  the year and amount for each source). Cumulative read first: funding received by then.
+- funding_transform = ln1p; ln. Table 1 "Ln (Funding)" has minimum 0 and mean 0.154, which fits ln(1 + amount) with many zeros.
+- funding_unit = 100 million won (amount column as recorded in the export, divided by funding_divisor = 1). Unit not printed;
+  Table 1 maximum 3.6 fits ln(1 + 35) in hundreds of millions of won. A holder sets the divisor to the export's unit.
+- age_ref_year = 2019 (age = 2019 - establishment year, the survey year); alternative 2015. Section 3.2.4 "age since the
+  establishment year". Table 1's minimum age of 1 and mean 3.6 do not fit a 2015 cutoff under either; not resolved here.
+- region_daejeon = daejeon_city; daejeon_chungcheong. Footnote 7 names Daejeon; footnote 1 groups Daejeon with Chungcheong.
+- incheon = other; capital. Footnote 7 names only Seoul and Gyeonggi-do as the capital group.
+- missing_rule = all_regressors; listed_only. Section 3.1: 37 dropped for missing answers "on firm characteristics such as firm
+  valuation and AI intensity"; complete cases on every survey variable of the Table 5 regression, before the revenue merge.
+- nonpositive_revenue = drop; log1p. Log of zero or negative revenue is undefined; the paper does not say.
+- merge_key = business registration number, kept as text of 10 digits (hyphens removed). The paper does not name the key.
+- se_type = HC1; HC0, HC3. "Robust standard errors" (Stata's robust option is HC1).
+- Dummy coding: each categorical control gets one dummy per category present in the estimation sample, lowest code as base.
+- revenue_year_end = 2019 (fixed by section 3.2.3; a switch only so that a test can plant 2018).
+
+TESTS THAT MUST FAIL (planted errors, each must be caught by a test)
+(a) wrong filter: firms created before 2015 (strictly) instead of in 2015 or before.
+(b) wrong aggregation: AI intensity as the rounded mean of the three items instead of their maximum.
+(c) wrong merge key: revenue joined on firm name instead of business registration number.
+(d) wrong year: growth from 2018 revenue instead of 2019.
+(e) wrong category: testing counted as adoption in the any-AI dummy of Table 4.
+(f) wrong errors: classical standard errors instead of robust.
+(g) wrong threshold: ERP from category 3 (any adoption) instead of above 5%.
+(h) registration number read as a number (leading zeros lost), so firms fail to merge.
+
+TESTS THAT MUST PASS
+T1 the analysis file built from the raw made-up files equals the generator's own truth file (same firms, same values).
+T2 our OLS coefficients and HC1 errors equal statsmodels on the truth file, for Table 5 columns (1) to (4) and Table 4 (1) to (4).
+T3 the counts at each sample step equal the generator's own counts.
+T4 on a large made-up sample, the estimates are near the generator's own effects (values of ours, not of the paper).
+T5 run_all.py exits 0 on good files and 2 when an input is missing; the comparison with targets passes on its own rounded
+   output and fails when a target is moved 5 percent. Printed targets are in test/targets.tsv only.
+
+ADDED Tue Dec 29 10:36:48 PST 2026 (forgotten above; written before any code was run):
+- funding_blank = zero. A blank amount or year of a funding source means no funding from that source (most firms have none:
+  Table 1 mean of Ln (Funding) is 0.154). A blank is not a missing answer for the drop of section 3.1.
+- Planted error (h): real business registration numbers never start with 0, so (h) is planted as the key kept with its
+  hyphens on the survey side (the key read in the wrong format), the same kind of error.

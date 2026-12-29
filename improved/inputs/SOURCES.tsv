@@ -1,0 +1,5 @@
+file	public address	date	sha256	note
+paper (published version)	https://doi.org/10.1016/j.technovation.2022.102590	2026-12-04	8778894b11a0745a3a9f3c062fcdcee406781323b229128f3061b3c3b8eab0ff	saved copy of the census project; read for the method, not an input of the code
+online appendix A (Word)	the publisher file server of the article (supplementary file 1)	2026-12-25	1cded7760738542164fe991f3a1a86a1858c1e9fbe2c03a44896129d03b4f785	Tables A2 and A3 (cutoff years); not an input of the code
+survey_export.csv	none (private: the authors 2019 survey of high-tech ventures, run by Hankook Research)	-	-	not obtained; layout in code/columns.tsv is ours
+sminfo_revenue.csv	none (SMINFO, http://sminfo.mss.go.kr, Korean Ministry of SMEs and Startups; sign-in)	-	-	not obtained; firm revenue 2015 to 2019 by business registration number

@@ -1,0 +1,16 @@
+switch	default	alternatives	place in the paper
+cutoff_year	2015	2014|2016	Section 3.1 (firms created in 2015 or before); Tables A2 and A3 of the online appendix use 2014 and 2016
+initial_base_year	2014	2015	Section 3.2.4: initial controls in the year the firm was established, or 2014 if earlier; equation 2 writes them as W(i,2015)
+size_groups	table3	text	Table 3 rows: 10 or less (base), 11-20, 21-30, 31-40, 41 or more; section 3.2.4 text: 5-10, 11-15, 15-20, 21-30, above 30
+funding_window	through_base_year	base_year_only	Section 3.2.4: amount of funding at the time of establishment; respondents gave year and amount for each source
+funding_transform	ln1p	ln	Table 1, Ln (Funding): minimum 0, mean 0.154
+funding_divisor	1	any number	Unit not printed; the made-up export records amounts in hundreds of millions of won
+funding_blank	zero	missing	Not stated; most firms report no funding (Table 1). Read as missing, a blank in any one source drops the firm, so this alternative runs only on an export that writes 0 for no funding
+age_ref_year	2019	2015	Section 3.2.4: age since the establishment year; 2019 is the survey year. The year moves every age by the same amount and leaves the AI coefficients unchanged
+region_daejeon	daejeon_city	daejeon_chungcheong	Footnote 7 (Daejeon) against footnote 1 (Daejeon/Chungcheong-do)
+incheon	other	capital	Footnote 7 names only Seoul and Gyeonggi-do as the capital group
+missing_rule	all_regressors	listed_only	Section 3.1: 37 firms dropped for missing answers on firm characteristics such as valuation and AI intensity
+nonpositive_revenue	drop	log1p	Section 3.2.3 uses log revenue; a zero or negative revenue is not discussed
+revenue_year_end	2019	2018	Section 3.2.3: log Y2019 (fixed; a switch only for a planted error)
+se_type	HC1	HC0|HC3|classical	Notes to Tables 4 and 5: robust standard errors
+erp_min_category	4	3	Section 3.2.4: ERP adoption above 5 percent (categories 4 to 6)

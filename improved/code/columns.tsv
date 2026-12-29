@@ -1,0 +1,29 @@
+role	column	file	what it holds (our words)
+firm_id	firm_id	survey	survey row identifier
+brn	biz_reg_no	survey	business registration number, 10 digits, may be written with hyphens
+name	firm_name	survey	firm name as the respondent wrote it
+est_year	est_year	survey	year the firm was established
+province	province	survey	province or metropolitan city of the firm (romanized)
+industry	industry	survey	industry group, 12 codes
+ai_nlp	ai_nlp	survey	how far the firm uses language technology (speech, text, chatbots) in making its products or services: 1 none, 2 testing, 3 up to 5 percent, 4 5 to 25, 5 25 to 50, 6 50 percent or more
+ai_cv	ai_cv	survey	same scale, image technology (tagging, recognition)
+ai_ml	ai_ml	survey	same scale, machine learning (recommendation, prediction)
+db	adopt_db	survey	same scale, database systems
+cloud	adopt_cloud	survey	same scale, cloud computing
+erp	adopt_erp	survey	same scale, enterprise resource planning systems
+rd	rd_strategy	survey	1 in-house development to 7 collaboration with outside partners (not used for Tables 4 and 5)
+biz_model	biz_model	survey	main business model, one code (consumers, businesses, government, other)
+biz_stage	biz_stage	survey	current stage, one code (before profit, early profit, growth, near listing, listed)
+valuation	valuation	survey	valuation band, six codes from under 0.5 to over 10 million dollars
+firm_type	firm_type	survey	independent, spinoff, lab-based, joint venture
+ceo_gender	ceo_gender	survey	1 male, 2 female
+ceo_age	ceo_age	survey	age of the chief executive in years
+ceo_prior	ceo_prior	survey	1 the chief executive founded a firm before, 2 not
+emp_found	emp_found	survey	employees in the year of establishment
+emp_2014	emp_2014	survey	employees in 2014 (asked looking back)
+emp_2015	emp_2015	survey	employees in 2015 (asked looking back)
+fund_sources	angel|accel|vcdom|vcfor	survey	funding sources; columns fund_<source>_year and fund_<source>_amt
+r_brn	brn	sminfo	business registration number, 10 digits
+r_name	firm_name	sminfo	firm name as registered
+r_year	fiscal_year	sminfo	fiscal year
+r_revenue	revenue	sminfo	revenue of the year (any unit; only log differences are used)

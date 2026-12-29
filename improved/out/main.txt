@@ -1,0 +1,7 @@
+MADE-UP FILES: these numbers mean nothing about the study.
+  table  column              term  coef    se   n    r2
+Table 5 (1) any           Testing 0.174 0.120 160 0.417
+Table 5 (1) any       Adopt 0%-5% 0.009 0.148 160 0.417
+Table 5 (1) any      Adopt 5%-25% 0.153 0.099 160 0.417
+Table 5 (1) any     Adopt 25%-50% 0.363 0.098 160 0.417
+Table 5 (1) any Adopt 50% or more 0.587 0.108 160 0.417

@@ -1,0 +1,25 @@
+table	column	term	printed	se_printed	main	place
+Table 5	(1) any	Testing	0.035	0.148	no	Table 5, page 8
+Table 5	(1) any	Adopt 0%-5%	-0.018	0.185	no	Table 5, page 8
+Table 5	(1) any	Adopt 5%-25%	-0.049	0.149	no	Table 5, page 8
+Table 5	(1) any	Adopt 25%-50%	0.675	0.153	yes	Table 5, page 8
+Table 5	(1) any	Adopt 50% or more	0.839	0.193	yes	Table 5, page 8
+Table 5	(2) nlp	Testing	0.013	0.151	no	Table 5, page 8
+Table 5	(2) nlp	Adopt 0%-5%	0.069	0.217	no	Table 5, page 8
+Table 5	(2) nlp	Adopt 5%-25%	0.296	0.184	no	Table 5, page 8
+Table 5	(2) nlp	Adopt 25%-50%	0.866	0.124	no	Table 5, page 8
+Table 5	(2) nlp	Adopt 50% or more	0.829	0.275	no	Table 5, page 8
+Table 5	(3) cv	Testing	0.192	0.170	no	Table 5, page 8
+Table 5	(3) cv	Adopt 0%-5%	0.065	0.152	no	Table 5, page 8
+Table 5	(3) cv	Adopt 5%-25%	0.024	0.183	no	Table 5, page 8
+Table 5	(3) cv	Adopt 25%-50%	0.783	0.161	no	Table 5, page 8
+Table 5	(3) cv	Adopt 50% or more	0.908	0.253	no	Table 5, page 8
+Table 5	(4) ml	Testing	0.031	0.222	no	Table 5, page 8
+Table 5	(4) ml	Adopt 0%-5%	-0.023	0.156	no	Table 5, page 8
+Table 5	(4) ml	Adopt 5%-25%	0.284	0.182	no	Table 5, page 8
+Table 5	(4) ml	Adopt 25%-50%	0.700	0.173	no	Table 5, page 8
+Table 5	(4) ml	Adopt 50% or more	0.711	0.305	no	Table 5, page 8
+Table 4	(1) any	AI adoption	0.288	0.120	no	Table 4, page 8
+Table 4	(2) nlp	AI adoption	0.458	0.109	no	Table 4, page 8
+Table 4	(3) cv	AI adoption	0.354	0.113	no	Table 4, page 8
+Table 4	(4) ml	AI adoption	0.324	0.113	no	Table 4, page 8

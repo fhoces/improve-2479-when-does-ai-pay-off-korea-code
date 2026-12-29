@@ -1,0 +1,14 @@
+Tests on made-up files (test/make_fake.py, seed 2479; T4 seed 7). No number here is a number of the study.
+PASSED	T1 analysis file equals truth	160 firms, largest difference 2.22e-16
+PASSED	T2 OLS and HC1 equal statsmodels on truth	largest coefficient gap 5.53e-14, largest relative SE gap 1.95e-14
+PASSED	T3 sample counts equal the generator's	ours [300, 211, 174, 160], generator [300, 211, 174, 160]
+PASSED	T4 large made-up sample recovers the generator's own effects	n 16000, z-scores -0.24, 0.47, 0.18, -0.62, 0.21
+PASSED	T5 run_all: 0 good, 2 missing, own targets pass, moved targets fail	exit codes 0, 2, 0, 1
+CAUGHT	planted (a) created before 2015 instead of in 2015 or before	T1 FAILED (firms: ours 149, truth 160); T2 FAILED (largest coefficient gap 4.85e-02, largest relative SE gap 1.58e-01); T3 FAILED (ours [300, 198, 162, 149], generator [300, 211, 174, 160])
+CAUGHT	planted (b) AI intensity as the rounded mean of the three items	T1 FAILED (160 firms, largest difference 3.00e+00); T2 FAILED (largest coefficient gap 3.11e-01, largest relative SE gap 5.64e-01); T3 passed (ours [300, 211, 174, 160], generator [300, 211, 174, 160])
+CAUGHT	planted (c) revenue joined on firm name	run stopped: sminfo: more than one row for a firm and year
+CAUGHT	planted (d) growth from 2018 revenue	T1 FAILED (firms: ours 163, truth 160); T2 FAILED (largest coefficient gap 5.13e-02, largest relative SE gap 7.24e-02); T3 FAILED (ours [300, 211, 174, 163], generator [300, 211, 174, 160])
+CAUGHT	planted (e) testing counted as adoption in Table 4	T1 passed (160 firms, largest difference 2.22e-16); T2 FAILED (largest coefficient gap 5.54e-02, largest relative SE gap 5.21e-02); T3 passed (ours [300, 211, 174, 160], generator [300, 211, 174, 160])
+CAUGHT	planted (f) classical standard errors	T1 passed (160 firms, largest difference 2.22e-16); T2 FAILED (largest coefficient gap 5.53e-14, largest relative SE gap 6.33e-01); T3 passed (ours [300, 211, 174, 160], generator [300, 211, 174, 160])
+CAUGHT	planted (g) ERP from any adoption	T1 FAILED (160 firms, largest difference 1.00e+00); T2 FAILED (largest coefficient gap 4.17e-02, largest relative SE gap 3.97e-02); T3 passed (ours [300, 211, 174, 160], generator [300, 211, 174, 160])
+CAUGHT	planted (h) survey key kept with its hyphens	run stopped: only 33 firms left after the revenue merge; check the inputs and switches
